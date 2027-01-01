@@ -1,0 +1,17 @@
+{
+  "tariff": {
+    "currency": "KRW",
+    "energy": {
+      "summer": [61.6, 114.5, 196.6],
+      "springAutumn": [61.6, 84.1, 114.8],
+      "winter": [68.6, 114.7, 172.2]
+    },
+    "demandPerKw": 7220
+  },
+  "battery": {
+    "capacityKwh": 600,
+    "powerKw": 150,
+    "efficiency": 0.95,
+    "wearPerKwh": 12
+  }
+}

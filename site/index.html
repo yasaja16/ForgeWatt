@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A learning battery controller for a steel plant, compared with simple rules and perfect foresight." />
+    <meta name="theme-color" content="#1c2835" />
+    <title>ForgeWatt</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="bar wrap"><a class="brand" href="#top"><img src="icon.svg" alt="" width="28" height="28" />ForgeWatt</a>
+        <nav aria-label="Sections"><a href="#plans">Plans</a><a href="#day">One day</a><a href="#evidence">Evidence</a></nav></div>
+      <div class="wrap hero-text" id="top">
+        <h1>One steel plant, one battery, a smaller power bill</h1>
+        <p>Every ridge below is a day of real electricity use at a steel plant in Gwangyang, South Korea. ForgeWatt forecasts the next four hours and learns when a battery should charge, wait or push back.</p>
+      </div>
+      <div class="terrain" id="terrain"><canvas id="scene" aria-label="Three-dimensional chart of plant load for every quarter hour of 2018. The same data is available as a chart in the One day section."></canvas></div>
+      <div class="wrap terrain-foot">
+        <p id="picked" role="status"></p>
+        <div class="ramp"><span>Idle</span><i></i><span>629 kW</span></div>
+        <p class="hint">Drag sideways to turn it. Select a ridge to read that day.</p>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="problem" class="problem" role="alert" hidden></p>
+      <section id="plans">
+        <div class="head">
+          <div><h2>What each plan would have paid</h2><p id="plans-text"></p></div>
+          <fieldset class="switch" id="windows"><legend>Test period</legend></fieldset>
+        </div>
+        <div id="bars"></div>
+        <div class="own">
+          <label for="ceiling">Beat them with your own rule: keep grid draw under <output id="ceiling-value" for="ceiling"></output></label>
+          <input id="ceiling" type="range" min="200" max="620" step="10" value="300" />
+          <p>Your rule charges at the cheap rate, discharges at the top rate, and uses the battery to hold this limit while it can.</p>
+        </div>
+      </section>
+      <section id="day">
+        <div class="head">
+          <div><h2 id="day-title"></h2><p id="day-reading" role="status"></p></div>
+          <div class="day-tools">
+            <button type="button" id="previous" aria-label="Previous day">Previous</button>
+            <button type="button" id="next" aria-label="Next day">Next</button>
+            <label>Plan <select id="plan"></select></label>
+          </div>
+        </div>
+        <ul class="legend"><li class="load">Plant load</li><li class="grid-line">Drawn from the grid</li><li class="forecast">Forecast from the chosen moment</li></ul>
+        <div id="day-chart"></div>
+        <h3>Energy in the battery</h3>
+        <div id="battery-chart"></div>
+        <h3>Monthly bills under this plan</h3>
+        <div class="scroll" id="months"></div>
+      </section>
+      <section id="evidence">
+        <h2>What the tests show</h2>
+        <p id="verdict"></p>
+        <div class="pair">
+          <div><h3>Forecast error by how far ahead</h3><p>Average miss in kWh per quarter hour. Lower is better.</p><div id="errors"></div><div class="scroll" id="error-table"></div></div>
+          <div><h3>Learning by trial</h3><p>Average daily reward during training, in thousand won, relative to having no battery. The curve covers random starts, so it includes hard ones.</p><div id="learning"></div></div>
+        </div>
+        <div class="limits">
+          <h3>Read before relying on it</h3>
+          <ul>
+            <li>The plant load is real. The battery is simulated: 600 kWh, 150 kW, 95% efficient each way, with a wear cost of 12 won per kWh moved.</li>
+            <li>Energy and demand rates are the high-voltage A, option I rates printed as current in a December 2020 Korean government release. The plant's actual contract is not known.</li>
+            <li>The demand charge follows each month's highest quarter hour. Real contracts often look back over a full year.</li>
+            <li>Savings leave out the price of buying the battery.</li>
+            <li>One plant and one year. Another site needs its own training.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap"><p>Load data: Sathishkumar V E, Shin and Cho (2021), Steel Industry Energy Consumption, UCI Machine Learning Repository, <a href="https://doi.org/10.24432/C52G8C">doi.org/10.24432/C52G8C</a>, CC BY 4.0.</p></footer>
+  </body>
+</html>
